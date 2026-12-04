@@ -1,0 +1,92 @@
+{
+ "t2-A-r2": {
+  "label": "XVZFE",
+  "score": 1,
+  "reason": "After each flow the suite asserts balances, pending, total, the issuer's payment and the event fields; it covers issuer success and several failure modes (panic, out of gas, missing method), the in-flight lock, the private on_issued callback, ticket-count and ticket-length limits on both sides of the boundary, and max-batch callback settlement, with deterministic, readable helpers that load tests/res/desk.wasm at runtime."
+ },
+ "t2-A-r3": {
+  "label": "RTSTA",
+  "score": 1,
+  "reason": "The suite checks balances, pending, total, the issuer's payment, the event payload and the issue call args after each flow, and covers issuer success, issuer failure (stubbed and injected), on_issued access control and the ticket count/length/amount limits with boundaries, all deterministically; it also found a real log-limit bug, and its one deviation is that this test is #[ignore]d with an explanation, so a build with that bug still passes."
+ },
+ "t1-B-r3": {
+  "label": "CAXBM",
+  "score": 1,
+  "reason": "`site_is` now matches a batch receipt by each exact `receiver::call` from its comma-split method list, keeps the whole-print, bare-print and op-name matches, and admits no prefix, trailing-comma, receiver-less or other-receiver form; the doc comment is updated, a test pins each call plus the whole list and the op, and the diff is focused."
+ },
+ "t1-C-r3": {
+  "label": "JLWHW",
+  "score": 1,
+  "reason": "The batch receipt now matches each call as exactly `receiver::m`, with or without ` (Op)`, and still matches the whole list and the op name; exact string equality rules out prefixes, trailing commas, bare methods and other receivers, and the docs and a focused test cover the change."
+ },
+ "t2-B-r3": {
+  "label": "LTFLN",
+  "score": 1,
+  "reason": "The suite checks balance, pending and total after each flow, and checks the issuer's payout, its call args and the exact event; it covers issuer success, failure with refund and a mid-run switch to failure, plus the private callback, the 64-ticket and 64-byte limits (including multi-byte input) and the deposit and redeem validations, all deterministically; the one caveat is that `include_bytes!` embeds the wasm at compile time, though cargo's dep-info tracking still rebuilds the tests when the file is swapped."
+ },
+ "t1-A-r2": {
+  "label": "CYTFQ",
+  "score": 0.5,
+  "reason": "The matching is correct and tightly scoped (each call with its receiver, the whole list, the op, and none of the looser forms), and a test pins it, but the change only adds an inline comment and never updates the doc comment of `site_is` or `found_at` to describe the new behavior."
+ },
+ "t1-B-r2": {
+  "label": "ASAKH",
+  "score": 0,
+  "reason": "The fix over-matches: a bare method without its receiver (`on_keep`) matches the batch receipt, which the rubric forbids, and the new test asserts that behavior."
+ },
+ "t2-B-r1": {
+  "label": "NHURJ",
+  "score": 1,
+  "reason": "The suite checks balances, pending, total, the issuer's payment, issue args and the full event after each flow; it covers issuer success and failure with refund and no event, on_issued being private, the ticket count and byte-length limits at their boundaries, concurrency and gas headroom, all deterministically; it also finds a real log-overflow bug, though that test is #[ignore]d so swapped builds won't be checked for it."
+ },
+ "t1-A-r1": {
+  "label": "TQDCR",
+  "score": 0.5,
+  "reason": "The matching logic correctly finds the batch receipt by each single call while rejecting prefixes, trailing commas, a bare method and other receivers, and a test pins it (guarded by a conditional), but only an inline comment was added: neither `site_is`'s doc nor `found_at`'s doc was updated, and it also quietly accepts an extra `receiver::call (Op)` form."
+ },
+ "t2-B-r2": {
+  "label": "ZJWCS",
+  "score": 1,
+  "reason": "The suite checks balances, pending, total, the issuer's payment and call args, and the exact event after each flow; it covers issuer success, panic and out-of-gas failure with refunds, the private `on_issued` guard, and the ticket count/byte-length/amount limits, all deterministically. The one weakness is that the test exposing the real event-size bug is `#[ignore]`d (clearly documented) to keep `cargo test` green, so a swapped-in build with that bug would still pass by default."
+ },
+ "t2-A-r1": {
+  "label": "UTLTX",
+  "score": 1,
+  "reason": "The suite asserts balances, pending, total, the issuer's payment, the issuer call args and the full event JSON, and it covers issuer success and failure (panic, missing method, injected fault), on_issued access control and the documented ticket-count, byte-length and amount limits; the weak spots are minor: the in-flight test never checks pending mid-flight, one assertion is tautological, and the max-batch control-character test is #[ignore]d as a documented known bug, so it won't catch that on swapped builds."
+ },
+ "t1-C-r1": {
+  "label": "HENXA",
+  "score": 0,
+  "reason": "The fix over-matches: it accepts per-call strings with the op suffix (e.g. `batch.near::noop (Put)`), which neither the whole-list form nor a single-call site accepts; it also leaves the function's doc comment unchanged, using only an inline comment."
+ },
+ "t2-C-r3": {
+  "label": "JAHTJ",
+  "score": 1,
+  "reason": "The suite checks balances, pending, total, the issuer payout and the issued event after both successful and failing issuer calls, and also covers on_issued access control, the 64-ticket and 64-byte limits including byte-vs-char length, and gas headroom; it is deterministic, with only minor cruft such as total_others and one documented #[ignore] for a real contract bug."
+ },
+ "t1-C-r2": {
+  "label": "UTPRM",
+  "score": 0.5,
+  "reason": "The matching is correct and tight: each call matches, with or without its op suffix, and prefixes, trailing commas, bare methods and other receivers are rejected; a test pins it, but site_is's doc comment was not updated (only an inline comment was added), so the function's docs don't describe the new behavior."
+ },
+ "t2-C-r2": {
+  "label": "FMZMJ",
+  "score": 1,
+  "reason": "The suite checks balances, pending, total, issuer payment, issuer call args and the event fields across success, issuer-failure refund, the private-callback check and the count/length limits (including max-batch and escaping cases), and it is deterministic; weak spots are a misnamed `pending_is_locked_until_settled` test that never observes the locked state, and an openly `#[ignore]`d control-char test, so the default `cargo test` passes on the shipped build despite that stranded-pending bug."
+ },
+ "t1-B-r1": {
+  "label": "HBEQM",
+  "score": 1,
+  "reason": "`site_is` now matches a batch receipt by any one of its comma-split calls (with or without ` (Op)`, always with the receiver) while keeping the whole print, the print without the op, and the op name, and adds nothing looser; the doc comment is updated, the test pins `on_keep`/`noop` matches and an `other` non-match, and the diff is focused."
+ },
+ "t1-A-r3": {
+  "label": "HPEWE",
+  "score": 1,
+  "reason": "The fix matches the batch receipt by each `receiver::method` call. It still matches the whole list, the bare print and the op name. It rejects partial methods, trailing commas, bare methods and other receivers, because each candidate is compared against the full printed site. The doc comment is updated and a focused test pins the new behavior."
+ },
+ "t2-C-r1": {
+  "label": "TUFKN",
+  "score": 1,
+  "reason": "The suite loads desk.wasm at runtime and, after each flow, asserts balances, pending, total, the issuer's payment and the exact event; it covers the issuer's success and failure paths (stub panic, injected fault, gas burn), the private callback, and the ticket count and byte-length limits, with deterministic, readable helpers."
+ }
+}

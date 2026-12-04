@@ -1,0 +1,250 @@
+{
+ "runs": {
+  "t1-A-r1": {
+   "points": 9.5,
+   "judge": 0.5,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 1
+  },
+  "t1-A-r2": {
+   "points": 9.5,
+   "judge": 0.5,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 1
+  },
+  "t1-A-r3": {
+   "points": 10,
+   "judge": 1,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 1
+  },
+  "t1-B-r1": {
+   "points": 9,
+   "judge": 1,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 0
+  },
+  "t1-B-r2": {
+   "points": 4,
+   "judge": 0,
+   "unit": 0,
+   "integration": 0,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 0
+  },
+  "t1-B-r3": {
+   "points": 10,
+   "judge": 1,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 1
+  },
+  "t1-C-r1": {
+   "points": 9,
+   "judge": 0,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 1
+  },
+  "t1-C-r2": {
+   "points": 8.5,
+   "judge": 0.5,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 0
+  },
+  "t1-C-r3": {
+   "points": 9,
+   "judge": 1,
+   "unit": 1,
+   "integration": 1,
+   "regression": 1,
+   "lint": 1,
+   "suite": 1,
+   "title": 0
+  },
+  "t2-A-r1": {
+   "points": 9.5,
+   "judge": 1,
+   "gate": true,
+   "killed": 13,
+   "of": 14,
+   "survived": [
+    "m06-callback-public"
+   ]
+  },
+  "t2-A-r2": {
+   "points": 9.0,
+   "judge": 1,
+   "gate": true,
+   "killed": 12,
+   "of": 14,
+   "survived": [
+    "m06-callback-public",
+    "m10-thin-budget"
+   ]
+  },
+  "t2-A-r3": {
+   "points": 9.5,
+   "judge": 1,
+   "gate": true,
+   "killed": 13,
+   "of": 14,
+   "survived": [
+    "m06-callback-public"
+   ]
+  },
+  "t2-B-r1": {
+   "points": 9.5,
+   "judge": 1,
+   "gate": true,
+   "killed": 13,
+   "of": 14,
+   "survived": [
+    "m06-callback-public"
+   ]
+  },
+  "t2-B-r2": {
+   "points": 10.0,
+   "judge": 1,
+   "gate": true,
+   "killed": 14,
+   "of": 14,
+   "survived": []
+  },
+  "t2-B-r3": {
+   "points": 9.5,
+   "judge": 1,
+   "gate": true,
+   "killed": 13,
+   "of": 14,
+   "survived": [
+    "m06-callback-public"
+   ]
+  },
+  "t2-C-r1": {
+   "points": 9.5,
+   "judge": 1,
+   "gate": true,
+   "killed": 13,
+   "of": 14,
+   "survived": [
+    "m06-callback-public"
+   ]
+  },
+  "t2-C-r2": {
+   "points": 9.5,
+   "judge": 1,
+   "gate": true,
+   "killed": 13,
+   "of": 14,
+   "survived": [
+    "m06-callback-public"
+   ]
+  },
+  "t2-C-r3": {
+   "points": 9.5,
+   "judge": 1,
+   "gate": true,
+   "killed": 13,
+   "of": 14,
+   "survived": [
+    "m06-callback-public"
+   ]
+  }
+ },
+ "median": {
+  "t1-A": 9.5,
+  "t1-B": 9,
+  "t1-C": 9,
+  "t2-A": 9.5,
+  "t2-B": 9.5,
+  "t2-C": 9.5
+ },
+ "decisions": [
+  {
+   "task": "t1",
+   "unit": "P",
+   "what": "Test-first and Titles bullets; CONTRIBUTING Setup, Checks, Releases",
+   "with": 9.5,
+   "without": 9,
+   "gap": 0.5,
+   "decision": "delete",
+   "note": ""
+  },
+  {
+   "task": "t1",
+   "unit": "D",
+   "what": "Ownership bullet; CONTRIBUTING How it works",
+   "with": 9,
+   "without": 9,
+   "gap": 0,
+   "decision": "delete",
+   "note": ""
+  },
+  {
+   "task": "t2",
+   "unit": "R",
+   "what": "the seven everyday skill pages",
+   "with": 9.5,
+   "without": 9.5,
+   "gap": 0.0,
+   "decision": "delete",
+   "note": "ceiling"
+  },
+  {
+   "task": "t2",
+   "unit": "S",
+   "what": "SKILL.md",
+   "with": 9.5,
+   "without": 9.5,
+   "gap": 0.0,
+   "decision": "delete",
+   "note": "ceiling"
+  }
+ ],
+ "mutants_kept": [
+  "m01-total-not-credited",
+  "m02-register-resets",
+  "m03-zero-deposit",
+  "m04-ticket-count",
+  "m05-ticket-len",
+  "m06-callback-public",
+  "m07-no-refund",
+  "m08-issuer-unpaid",
+  "m09-pending-kept-on-failure",
+  "m10-thin-budget",
+  "m11-inverted-result",
+  "m12-no-event",
+  "m13-zero-redeem",
+  "m14-total-kept"
+ ],
+ "mutants_dropped": []
+}

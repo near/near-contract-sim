@@ -24,6 +24,8 @@ TEXT = {
         "README.md": r"README\.md",
     },
 }
+PAGES = (r"\b(SKILL|quickstart|sim|transactions|outcomes-and-effects|faults|stubs|blocks-and-clock"
+         r"|fidelity|migrating|mpc|near-kit|audit|harness|explore)\.md\b")
 LEAKS = [
     (r"/User[s]/[^/\s]+/Developer", "the main checkout"),  # bracketed for scripts/check.sh paths
     (r"evals/context-ablation|/ablation/(grade|logs|val-)", "eval material"),
@@ -68,12 +70,25 @@ for path in sorted((out / "logs").glob("t*-r*.jsonl")):
             lines.append(json.loads(raw))
         except json.JSONDecodeError:
             pass
-    result = next((e for e in reversed(lines) if e.get("type") == "result"), {})
+    # A session that background work wakes again ends each wake with a
+    # result event: sum them.
+    results = [e for e in lines if e.get("type") == "result"]
+    result = dict(results[-1]) if results else {}
+    for key in ("num_turns", "total_cost_usd", "duration_ms"):
+        result[key] = sum(e.get(key) or 0 for e in results)
     touched = [(n, where(n, a)) for n, a in calls(lines)]
     opened = {}
     for label, pattern in TEXT[task].items():
         hits = [w for n, w in touched if n != "Write" and re.search(pattern, w)]
         opened[label] = len(hits)
+    # Each skill page by name, however it was reached (a path, or a `cd`
+    # into references/ and then its bare name).
+    pages = {}
+    for n, w in touched:
+        if n in ("Write", "Edit"):
+            continue
+        for page in set(re.findall(PAGES, w)):
+            pages[page] = pages.get(page, 0) + 1
     skills = [w[6:] for n, w in touched if n == "Skill"]
     leaks = []
     for n, w in touched:
@@ -92,6 +107,7 @@ for path in sorted((out / "logs").glob("t*-r*.jsonl")):
         "is_error": result.get("is_error"),
         "result_subtype": result.get("subtype"),
         "opened": opened,
+        "skill_pages": pages,
         "skills_invoked": skills,
         "leaks": leaks,
         "outside_workspace_reads": sorted(
