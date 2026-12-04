@@ -98,8 +98,7 @@ check_boundary() {
     --config profile.dev.package.near-contract-sim.debug-assertions=false
 }
 
-# The quickstart and first harness, the README and near-kit, in fresh
-# consumer crates.
+# The first harness, the README and near-kit, in fresh consumer crates.
 check_consumer() {
   tests/consumer/run.sh
 }

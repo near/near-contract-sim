@@ -10,8 +10,8 @@ An op is one value-moving operation, as a variant of an enum that is
 `Clone + Debug + Serialize + Deserialize`. Each field is one a caller
 chooses, and `Op::submit` sends its transactions. The examples on these
 pages are the vault's, [tests/vault.rs](https://github.com/near/near-contract-sim/blob/main/tests/vault.rs):
-the quickstart's world and helpers with bob.near too, `ft(sim, who)` and
-`shares(sim, who)` reading the token and the vault, and
+near-sdk's fungible token, the vault, alice.near and bob.near,
+`ft(sim, who)` and `shares(sim, who)` reading the token and the vault, and
 `VaultOp::{Deposit, Withdraw, Claim}`, each with a `who: User` (the
 test's own enum of accounts), the first two with an `amount: Amount`.
 
@@ -178,7 +178,7 @@ its storage stake as an `asset` backing the ledger (`prepaid_books` in
 `tests/books.rs`): bytes it stakes for itself are `backs` findings.
 
 Storage a caller pays for takes three `per_op` checks on kept
-(`near_net`) against cost (the storage recipe, [outcomes-and-effects.md](outcomes-and-effects.md)):
+(`near_net`) against cost (`sim.storage_cost` of `Effects::storage_bytes`):
 a refused op keeps nothing; kept ≤ cost times your factor; kept ≥ cost.
 Blind spots: storage freed and bought in one op, a factor that is policy.
 
@@ -194,7 +194,7 @@ A `Plan` is one exact case: steps, each an op and what happens after it.
 - `.gas(g)` sets the gas of the last step's unpinned calls: a `Gas`, or
   `StepGas::LeastPlus(extra)`, the least that succeeds plus `extra`.
 - `.inject(Receipts::callback("on_withdraw"), Fault::PromiseFailed)`
-  forces a fault on the last step's receipts ([faults.md](faults.md)).
+  forces a fault on the last step's receipts.
   A step may force several.
 - `plan.ops()` lists each step's op (`None` for a raw `Call`).
 

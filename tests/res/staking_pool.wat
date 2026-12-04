@@ -6,7 +6,7 @@
 ;;   new               -> input: the staking key, borsh-serialized
 ;;   deposit_and_stake -> stakes the attached deposit for the predecessor
 ;;   unstake           -> unstakes all the predecessor's stake, to withdraw
-;;                        4 epochs on (blocks-and-clock.md, "Epochs")
+;;                        4 epochs on (tests/epochs.rs)
 ;;   withdraw          -> sends the predecessor its unstaked amount; panics
 ;;                        before its unlock epoch
 ;;   epoch_height      -> returns env::epoch_height(), a u64

@@ -34,7 +34,7 @@ The shape of steps 2 and 3, on a specimen (`tests/res/floor.wasm`, a
 keeper that pays out through a token and forwards a gas floor the caller
 signs; [floor.wat](https://github.com/near/near-contract-sim/blob/main/tests/res/floor.wat)'s
 header lists its methods and their argument bytes). [tests/first_harness.rs](https://github.com/near/near-contract-sim/blob/main/tests/first_harness.rs)
-holds the world (a `Fixture`, as in [quickstart.md](quickstart.md)), a
+holds the world (a `Fixture`), a
 `read` view helper and the constants, then what follows. It imports
 `near_contract_sim::explore::prelude::*`, which includes the everyday
 prelude:
@@ -110,13 +110,12 @@ curves need no proptest; a search needs `proptest = "1"` (dev-dependency).
 
 - Audit what is live, by code hash, and the latest main. Say which build
   each finding holds on.
-- Build the source the repo's own way and record the wasm's sha256
-  ([sim.md](sim.md)). With only a deployed wasm, its exports are the
-  surface.
+- Build the source the repo's own way and record the wasm's sha256.
+  With only a deployed wasm, its exports are the surface.
 - Deploy it as production does: through its factory, or as a global
   contract plus a state init, with the real counterparties where you
   have their source. Replace untrusted counterparties with stubs
-  ([stubs.md](stubs.md)).
+  (`Sim::deploy_stub`).
 - Make the harness, a file of the test crate, assert which build it
   runs. A fallback to a default wasm silently tests the wrong build.
 
@@ -177,7 +176,7 @@ controls each:
 
 - **the promise result**: what a counterparty can answer, including a
   panic and a huge or malformed reply. Make it an op field
-  (`input::answer`, [stubs.md](stubs.md));
+  (`input::answer`);
 - **the scheduling arguments**: they come from the entry, so the entry's
   sizes (a list of ids, a memo) meet the callback's fixed gas budget.
   Make every free-form argument (`msg`, `memo`, JSON in a string) an op
@@ -195,8 +194,7 @@ release, the standard's reference build) or a stub with a written
 reason. Every gas amount a caller signs (`min_gas`, a callback budget in
 an intent) is an op field. If the contract stakes or pays rewards, run
 with epochs passing (`Plan::epochs(n)`). The sim's genesis is in 2020,
-so sign explicit deadlines and draw nonces from the world
-([transactions.md](transactions.md)).
+so sign explicit deadlines and draw nonces from the world.
 
 **Done when** every callback is in some flow's row or out of scope with
 why, every flow has its branches listed, and every counterparty and
@@ -229,7 +227,7 @@ Name the audited contract: `Harness::audits([account])`.
 that never fails tests nothing. Three routes, cheapest first:
 
 - **Break a clone.** Build the world, damage it (`set_balance`,
-  `set_state`, `update_contract_state`, [sim.md](sim.md)), and call the
+  `set_state`, `update_contract_state`), and call the
   check function itself (`tests/vault.rs`):
 
   ```rust
@@ -245,7 +243,7 @@ that never fails tests nothing. Three routes, cheapest first:
   fails before it. Damage it in an op instead, and the check judges it.
 
 - **Force a fault**: a plan whose `.inject(..)` reaches the branch the
-  check guards ([faults.md](faults.md)).
+  check guards.
 - **Patch the build**: plant the bug the check is for, and scan both.
 
 **Done when** each witness runs clean as signed, each check has failed

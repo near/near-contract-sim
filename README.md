@@ -7,7 +7,7 @@
 [![CI](https://github.com/near/near-contract-sim/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/near/near-contract-sim/actions/workflows/ci.yml)
 ![Rust 1.95](https://img.shields.io/badge/rust-1.95-orange)
 
-[Quickstart](skills/near-contract-sim/references/quickstart.md) · [Migrating](skills/near-contract-sim/references/migrating.md) · [Fidelity](skills/near-contract-sim/references/fidelity.md) · [Audits (experimental)](skills/near-contract-sim/references/audit.md)
+[Migrating](skills/near-contract-sim/references/migrating.md) · [Fidelity](skills/near-contract-sim/references/fidelity.md) · [Audits (experimental)](skills/near-contract-sim/references/audit.md)
 
 </div>
 
@@ -255,11 +255,10 @@ transaction, and checks the bid and Alice's payment, gas included. Its
 first run also builds the contract, which takes a little while; an
 unchanged contract then costs about half a second.
 `sim.findings().assert_none()` adds the built-in checks: no failure that
-nobody learned of, no failed callback, no NEAR created or destroyed. The
-[quickstart](skills/near-contract-sim/references/quickstart.md) goes on
-from here, on a token and a vault: a `Fixture` built once, the
-prelude's names, typed helpers (`serde` and `borsh` above are for its
-views and state), faults and the clock.
+nobody learned of, no failed callback, no NEAR created or destroyed.
+`serde` and `borsh` above are for typed views and contract state. The
+rustdoc (below) goes on from here: a `Fixture` built once, the
+prelude's names, faults and the clock.
 
 ## 🔍 Audit a contract (explore, experimental)
 
@@ -313,18 +312,15 @@ changes one changes this crate's API with it.
 
 ## Where to go next
 
-- **Everyday tests:** the
-  [quickstart](skills/near-contract-sim/references/quickstart.md) (the
-  test crate, a fixture built once, typed helpers, a callback with a
-  fault, the clock, a build that can't go stale), then
-  [migrating.md](skills/near-contract-sim/references/migrating.md) to port
-  `testing_env!` and near-workspaces tests idiom by idiom.
+- **Everyday tests:** the first test above, then the API's rustdoc
+  (below); [migrating.md](skills/near-contract-sim/references/migrating.md)
+  ports `testing_env!` and near-workspaces tests idiom by idiom.
 - **Audits (experimental):**
   [audit.md](skills/near-contract-sim/references/audit.md), the method,
   with a first harness in one file.
 - **Everything else:** the guides are an agent skill,
-  [skills/near-contract-sim](skills/near-contract-sim/SKILL.md), whose
-  table maps each concept to its page. Install it with
+  [skills/near-contract-sim](skills/near-contract-sim/SKILL.md), which
+  links each page. Install it with
   `npx skills add near/near-contract-sim --skill near-contract-sim`, or
   in Claude Code, `/plugin marketplace add near/near-contract-sim` then
   `/plugin install near-contract-sim@near-contract-sim`.

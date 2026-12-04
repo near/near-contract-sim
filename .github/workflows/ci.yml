@@ -41,7 +41,7 @@ env:
   CARGO_PROFILE_TEST_DEBUG: "0"
   # The suite is CPU-bound, mostly in this crate (explore's searches):
   # unoptimized it took ~95 CPU-minutes, with every dependency at
-  # opt-level 2 (as the quickstart sets for a test crate) ~90, and with
+  # opt-level 2 (as the README's test crate sets) ~90, and with
   # this crate and its tests at 1 as well ~26. Debug assertions and
   # overflow checks are separate profile keys and stay on everywhere.
   # In the env, so rust-cache's key (which hashes CARGO_* variables)
@@ -156,7 +156,7 @@ jobs:
       # once (`cargo test` ran them one after another, so one long test held
       # up the rest); then the doctests, which nextest skips; then the
       # runtime boundary without debug assertions; then the consumers (the
-      # quickstart and first harness, the README, near-kit).
+      # first harness, the README, near-kit).
       - name: Run tests
         run: scripts/check.sh test boundary consumer
 

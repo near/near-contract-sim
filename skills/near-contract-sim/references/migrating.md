@@ -9,15 +9,15 @@ chain holds when the call runs.
 
 | unit test | simulator |
 |---|---|
-| `Contract::new(..)`, then a method on the struct | deploy, `init`, then `sim.call(..).transact()` ([quickstart.md](quickstart.md)) |
-| reading a private field | `sim.contract_state::<T>(id)` with a mirror struct ([sim.md](sim.md)) |
+| `Contract::new(..)`, then a method on the struct | deploy, `init`, then `sim.call(..).transact()` (the [README](https://github.com/near/near-contract-sim/blob/main/README.md)'s first test) |
+| reading a private field | `sim.contract_state::<T>(id)` with a mirror struct |
 | `current_account_id` | the account you deployed to |
-| `predecessor_account_id` | the signer of `sim.call(signer, ..)`. A predecessor that isn't a signer: `.predecessor("token.near")` delivers the call as a receipt from that account ([transactions.md](transactions.md)) |
-| `signer_account_id` | the signer, except in a relayed call: `.relay(relayer)` runs the actions with the sender as predecessor and the **relayer** as `signer_account_id` ([transactions.md](transactions.md)) |
+| `predecessor_account_id` | the signer of `sim.call(signer, ..)`. A predecessor that isn't a signer: `.predecessor("token.near")` delivers the call as a receipt from that account |
+| `signer_account_id` | the signer, except in a relayed call: `.relay(relayer)` runs the actions with the sender as predecessor and the **relayer** as `signer_account_id` |
 | `signer_account_pk` | `sim.secret_key(id).public_key()`; another key with `.sign_with(key)` |
 | `attached_deposit` | `.deposit(balance)` |
 | `prepaid_gas` | `.gas(gas)`; 300 Tgas by default |
-| `block_timestamp`, `block_index` | `sim.set_timestamp_ns(t)`, `sim.set_height(h)`: the next call's receipt runs at exactly `t` and `h`, and a view sees them. After `advance_by` or `advance_to`, a call runs a block or two later ([blocks-and-clock.md](blocks-and-clock.md)) |
+| `block_timestamp`, `block_index` | `sim.set_timestamp_ns(t)`, `sim.set_height(h)`: the next call's receipt runs at exactly `t` and `h`, and a view sees them. After `advance_by` or `advance_to`, a call runs a block or two later |
 | `epoch_height` | `sim.advance_epochs(n)`; `sim.epoch_of(h)` is block `h`'s |
 | `account_balance` | the contract's balance: `sim.set_balance(id, amount)`, read with `sim.balance(id)` |
 | `storage_usage` | `sim.account(id).unwrap().storage_usage` |
@@ -29,7 +29,7 @@ chain holds when the call runs.
 
 A callback on results you pick, the `promise_results` idiom. It runs as
 the contract calling itself, so `#[private]` passes; sign it as any other
-account ([transactions.md](transactions.md)).
+account.
 
 ```rust
 let out = sim
@@ -68,7 +68,7 @@ assert_eq!(out.u128(), 0, "{out}"); // the vault keeps all 10
 | near-workspaces | simulator |
 |---|---|
 | `near_workspaces::sandbox().await?` | `Sim::new()`, or a `Fixture` built once and cloned per test |
-| `compile_project("./")` | the same call: `cargo_near_build::build_with_cli` in the test ([quickstart.md](quickstart.md)) |
+| `compile_project("./")` | the same call: `cargo_near_build::build_with_cli` in the test, as the [README](https://github.com/near/near-contract-sim/blob/main/README.md)'s first test does |
 | `worker.dev_deploy(&wasm)` | `sim.deploy(id, wasm)` at an id you pick, or `Fixture::contract` in a fixture |
 | `dev_create_account()`, `account.create_subaccount("alice")` | `sim.create_account("alice.<parent id>", balance)`: any id, no parent needed. `sim.create_subaccount("parent.near", "alice", balance)` sends the parent's real transaction, and the new account signs straight away. To see the `CreateAccount` action's rules refuse one: `sim.tx("parent.near", "sub.parent.near").create_account().transfer(..)` |
 | `account.call(id, m).args_json(..).deposit(..).transact().await?` | `sim.call(&account, id, m).args_json(..).deposit(..).transact()`, with no `await` |
@@ -77,7 +77,7 @@ assert_eq!(out.u128(), 0, "{out}"); // the vault keeps all 10
 | `contract.view(m).args_json(..).await?.json()?` | `sim.view(id, m, args).json()` |
 | `account.view_account()`, `.balance` | `sim.account(id)`, `sim.balance(id)` |
 | `account.transfer_near(to, amount)` | `sim.tx(from, to).transfer(amount).transact()` |
-| `contract.batch()` | `sim.tx(signer, receiver)` with several actions ([transactions.md](transactions.md)) |
+| `contract.batch()` | `sim.tx(signer, receiver)` with several actions |
 | `patch_state` | `sim.set_state`, `sim.update_contract_state` |
 | `worker.fast_forward(n)` | `sim.advance_to(sim.height() + n + 1)`: a sandbox lands `n` blocks past the next one |
 | `outcome.is_success()` | `out.is_success()` |
@@ -97,7 +97,7 @@ let out = withdraw(&mut sim, ALICE, 1).transact();
 assert_eq!(out.assert_failure(), Failure::Panic("not enough shares".into()));
 ```
 
-The other `Failure`s are in [outcomes-and-effects.md](outcomes-and-effects.md);
+The other `Failure`s are in `Failure`'s rustdoc;
 `Action(..)` holds a `near_contract_sim::ActionErrorKind`.
 
 ## What else differs
@@ -107,8 +107,8 @@ The other `Failure`s are in [outcomes-and-effects.md](outcomes-and-effects.md);
   compile: read what you need first, `let now = sim.timestamp_ns();`.
 
 - `Fixture::init` signs as the contract (its gas refund lands after
-  `init`) ([sim.md](sim.md)).
+  `init`).
 - A refused top-level call isn't a finding: assert on the outcome.
 - Self-moves are left out of `near_net`, `near_paid` and
-  `near_deposited` ([outcomes-and-effects.md](outcomes-and-effects.md)).
-- Queued calls prepay 300 Tgas each ([blocks-and-clock.md](blocks-and-clock.md)).
+  `near_deposited`.
+- Queued calls prepay 300 Tgas each.
