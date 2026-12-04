@@ -333,4 +333,4 @@ changes one changes this crate's API with it.
   (without `--examples`, cargo fails to document a dev-dependency); it
   writes `target/doc/near_contract_sim/index.html`. In a clone of
   this repo, `cargo run --example tour` walks through the API, and
-  [CONTRIBUTING.md](CONTRIBUTING.md) is for contributors.
+  `scripts/check.sh` runs CI's checks.

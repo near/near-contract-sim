@@ -1,2 +1,5 @@
 /target
 /mutants.out*
+
+# Agent worktrees
+/.claude/worktrees/

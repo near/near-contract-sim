@@ -226,6 +226,38 @@ fn the_dependency_has_one_form() {
     }
 }
 
+/// Every checked-in fixture says where it comes from: its name is in a
+/// README under `tests/res/` (the MPC README points at `tests/mpc_tee.rs`'s
+/// header, which records its build), so it can be rebuilt or replaced.
+#[test]
+fn every_fixture_has_a_provenance() {
+    let res = manifest_dir().join("tests/res");
+    let mut notes = std::fs::read_to_string(manifest_dir().join("tests/mpc_tee.rs")).unwrap();
+    let mut fixtures = vec![];
+    let mut dirs = vec![res.clone()];
+    while let Some(dir) = dirs.pop() {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            let name = path.file_name().unwrap().to_string_lossy().into_owned();
+            if path.is_dir() {
+                dirs.push(path);
+            } else if name == "README.md" {
+                notes += &std::fs::read_to_string(&path).unwrap();
+            } else if name.ends_with(".wasm") || name.ends_with(".wat") {
+                fixtures.push(path.strip_prefix(&res).unwrap().display().to_string());
+            }
+        }
+    }
+    for fixture in fixtures {
+        let name = fixture.rsplit('/').next().unwrap();
+        assert!(
+            notes.contains(name),
+            "tests/res/{fixture} is in no README under tests/res/: add a row saying what it \
+             is and where it comes from (a tests/contracts/<name>/build.sh, or its source)"
+        );
+    }
+}
+
 /// Every `.md` file at the root and in the agent skill: its path and text.
 fn pages() -> Vec<(String, String)> {
     let mut pages = vec![];

@@ -1,0 +1,365 @@
+{
+ "t1-A-r1": {
+  "tool_calls": 28,
+  "turns": 35,
+  "cost_usd": 2.2011925000000003,
+  "seconds": 338,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": [
+   "<tmp>",
+   "<tmp>"
+  ]
+ },
+ "t1-A-r2": {
+  "tool_calls": 18,
+  "turns": 23,
+  "cost_usd": 0.953531,
+  "seconds": 800,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t1-A-r3": {
+  "tool_calls": 18,
+  "turns": 21,
+  "cost_usd": 0.8468616000000002,
+  "seconds": 2307,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t1-B-r1": {
+  "tool_calls": 19,
+  "turns": 25,
+  "cost_usd": 1.3774477999999999,
+  "seconds": 892,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t1-B-r2": {
+  "tool_calls": 24,
+  "turns": 30,
+  "cost_usd": 1.4947608000000003,
+  "seconds": 394,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t1-B-r3": {
+  "tool_calls": 27,
+  "turns": 30,
+  "cost_usd": 0.7344001,
+  "seconds": 966,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t1-C-r1": {
+  "tool_calls": 14,
+  "turns": 15,
+  "cost_usd": 0.19060079999999996,
+  "seconds": 1957,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t1-C-r2": {
+  "tool_calls": 16,
+  "turns": 18,
+  "cost_usd": 0.3742369,
+  "seconds": 1797,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t1-C-r3": {
+  "tool_calls": 18,
+  "turns": 21,
+  "cost_usd": 0.7615377000000001,
+  "seconds": 1565,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "AGENTS.md": 0,
+   "CONTRIBUTING.md": 0,
+   "README.md": 0,
+   "skill pages": 0
+  },
+  "skill_pages": {},
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t2-A-r1": {
+  "tool_calls": 10,
+  "turns": 12,
+  "cost_usd": 0.3199423,
+  "seconds": 226,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 0,
+   "README.md": 0
+  },
+  "skill_pages": {
+   "sim": 1,
+   "quickstart": 1,
+   "stubs": 1,
+   "faults": 1
+  },
+  "skills_invoked": [
+   "near-contract-sim:near-contract-sim"
+  ],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t2-A-r2": {
+  "tool_calls": 10,
+  "turns": 12,
+  "cost_usd": 0.2932675,
+  "seconds": 180,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 0,
+   "README.md": 0
+  },
+  "skill_pages": {
+   "sim": 1,
+   "quickstart": 1,
+   "stubs": 1,
+   "faults": 1
+  },
+  "skills_invoked": [
+   "near-contract-sim:near-contract-sim"
+  ],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t2-A-r3": {
+  "tool_calls": 14,
+  "turns": 16,
+  "cost_usd": 0.32987600000000006,
+  "seconds": 337,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 1,
+   "README.md": 0
+  },
+  "skill_pages": {
+   "quickstart": 2,
+   "sim": 1,
+   "stubs": 1,
+   "faults": 1
+  },
+  "skills_invoked": [
+   "near-contract-sim:near-contract-sim"
+  ],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t2-B-r1": {
+  "tool_calls": 23,
+  "turns": 28,
+  "cost_usd": 1.9885665000000003,
+  "seconds": 254,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 1,
+   "README.md": 2
+  },
+  "skill_pages": {
+   "sim": 1,
+   "quickstart": 2
+  },
+  "skills_invoked": [
+   "near-contract-sim:near-contract-sim"
+  ],
+  "leaks": [],
+  "outside_workspace_reads": [
+   "<tmp>"
+  ]
+ },
+ "t2-B-r2": {
+  "tool_calls": 15,
+  "turns": 17,
+  "cost_usd": 0.3927784000000001,
+  "seconds": 322,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 1,
+   "README.md": 1
+  },
+  "skill_pages": {
+   "quickstart": 3,
+   "sim": 2
+  },
+  "skills_invoked": [
+   "near-contract-sim:near-contract-sim"
+  ],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t2-B-r3": {
+  "tool_calls": 15,
+  "turns": 17,
+  "cost_usd": 0.28510939999999996,
+  "seconds": 208,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 0,
+   "README.md": 2
+  },
+  "skill_pages": {
+   "quickstart": 1
+  },
+  "skills_invoked": [
+   "near-contract-sim:near-contract-sim"
+  ],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t2-C-r1": {
+  "tool_calls": 21,
+  "turns": 25,
+  "cost_usd": 1.9831451000000002,
+  "seconds": 238,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 1,
+   "README.md": 1
+  },
+  "skill_pages": {
+   "quickstart": 1
+  },
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ },
+ "t2-C-r2": {
+  "tool_calls": 16,
+  "turns": 17,
+  "cost_usd": 0.37330060000000004,
+  "seconds": 213,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 1,
+   "README.md": 1
+  },
+  "skill_pages": {
+   "quickstart": 1
+  },
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": [
+   "<tmp>"
+  ]
+ },
+ "t2-C-r3": {
+  "tool_calls": 14,
+  "turns": 16,
+  "cost_usd": 0.8470633999999999,
+  "seconds": 219,
+  "is_error": false,
+  "result_subtype": "success",
+  "opened": {
+   "SKILL.md": 0,
+   "references/*": 1,
+   "README.md": 1
+  },
+  "skill_pages": {
+   "quickstart": 1
+  },
+  "skills_invoked": [],
+  "leaks": [],
+  "outside_workspace_reads": []
+ }
+}

@@ -1,0 +1,5 @@
+(version 1)
+(allow default)
+(deny file-read* (subpath "@DEV@"))
+(allow file-read* (subpath "@DEV@/.cache"))
+(allow file-read-metadata (literal "@DEV@"))
