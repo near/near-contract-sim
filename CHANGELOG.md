@@ -13,6 +13,12 @@ since the last tag: **Breaking** for a `!` title, **Added** for `feat`,
 title. `explore` is experimental and changes more often than the rest;
 its changes follow the same rules.
 
+## 0.3.0-rc.2 (2026-12-04)
+
+### Breaking
+
+- Drop the skill pages the context ablation found no gain from ([#46](https://github.com/near/near-contract-sim/pull/46))
+
 ## 0.3.0-rc.1 (2026-11-25)
 
 The first release on crates.io. A release candidate, as the nearcore it
