@@ -27,60 +27,21 @@
 
 The first build compiles nearcore, about 580 crates, so it takes a while.
 
-## The checks CI runs
+## Checks
 
-[.github/workflows/ci.yml](.github/workflows/ci.yml) runs these on every
-pull request; run them before you push:
+`scripts/check.sh` runs the checks CI runs, by name (`--help` lists them),
+and CI calls it; the differential test against a sandbox
+([tests/differential.rs](tests/differential.rs)'s header) and the 128-case
+property run are CI-only. `--profile ci` (in `.config/nextest.toml`) kills
+a test that hangs past 15 minutes and names it. The suite is CPU-bound: the
+opt-levels in CI's `env` block cut its CPU time to about a quarter, and work
+the same locally.
 
-```sh
-cargo fmt --check
-rustfmt --check --edition 2024 tests/consumer/*.rs
-cargo clippy --all-targets --all-features -- -D warnings
-RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
-RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
-cargo nextest run --all-targets --all-features --profile ci   # or cargo test --all-targets --all-features
-cargo test --doc
-NCS_INV_CASES=128 cargo test --test prop_invariants
-tests/consumer/run.sh
-```
-
-`--profile ci` (in `.config/nextest.toml`) kills a test that hangs past 15
-minutes, naming it, and runs every test even after a failure.
-
-CI also runs `tests/chain.rs` and `tests/clock.rs` without debug
-assertions (see the `Test` job), the differential test against a sandbox
-(`tests/differential/run.sh` starts one in Docker), and a check that no
-tracked file, binaries included, holds a path from the build machine. The
-suite is CPU-bound: the opt-levels in CI's `env` block cut its CPU time to
-about a quarter, and work the same locally. A plain local build gets part of
-that already: `Cargo.toml` builds the signature crates (`curve25519-dalek`,
-`sha2`) at opt-level 2, which cut about a third of the test CPU.
-
-## When the public API changes
-
-`tests/docs.rs`'s `the_public_api_is_the_committed_list` compares the
-public API, read from rustdoc's output by `tests/api/list.py`, with
-`tests/api/public.txt`. After an intended change, rewrite the list and
-review its diff:
-
-```sh
-NCS_API_WRITE=1 cargo test --test docs the_public_api_is_the_committed_list
-```
-
-Then title the pull request `feat!: …` for a removed or changed item, or
-`feat: …` for a new one: [CHANGELOG.md](CHANGELOG.md)'s entries are
-written from titles.
-
-## Commits and pull requests
-
-Commit messages and pull request titles follow
-[Conventional Commits](https://www.conventionalcommits.org/):
-`feat(explore): …`, `fix: …`, `perf: …`, `docs: …`, `test: …`, `ci: …`,
-`refactor: …`, `chore: …`. Mark a breaking API change with `!` after the
-type (`feat!: …`), and a new nearcore pin too. Pull requests are
-squash-merged, so the title is the commit that lands on `main`. The
-CHANGELOG lists only `feat`, `fix` and `!` titles, so a change a user can
-see takes one of those, not `test`, `perf`, `ci` or `docs`.
+Pull request titles are [Conventional Commits](https://www.conventionalcommits.org/)
+(`feat(explore): …`, `fix: …`, `feat!: …`). Pull requests are
+squash-merged, so the title is the commit that lands on `main`; the
+`Title` check enforces the form, and `!` or `feat` when
+`tests/api/public.txt` changes.
 
 ## Releases
 
@@ -94,41 +55,12 @@ is a pull request of its own that sets the version and writes its
 CHANGELOG entry by hand; its GitHub release is marked a prerelease.
 After a release, a pull request moves the docs' version to it.
 
-## Docs and fixtures
-
-- Every `rust` block in the README and in `skills/near-contract-sim/` is
-  compiled (`tests/docs.rs`, `tests/consumer/run.sh`): a change to an
-  example changes its copy under `src/`, `tests/` or `examples/` too.
-- The wasm fixtures in `tests/res/` are checked in. Rebuild one with its
-  contract's `tests/contracts/<name>/build.sh`, which keeps the build
-  machine's paths out of the wasm, and record where a new one comes from
-  next to it.
-
-## Where things are
-
-- "How it works", below: how a block runs.
-- [.github/workflows/ci.yml](.github/workflows/ci.yml): the checks every PR
-  runs.
-- [.github/workflows/mutants.yml](.github/workflows/mutants.yml) and
-  [.cargo/mutants.toml](.cargo/mutants.toml): mutation testing.
-- [tests/differential.rs](tests/differential.rs)'s header: the differential
-  test against a sandbox, and its variables.
-- [tests/docs.rs](tests/docs.rs): the check that keeps the docs' code
-  compiled.
-- [tests/consumer/run.sh](tests/consumer/run.sh): the quickstart's code,
-  then the README's test crate, toml and commands verbatim beside a
-  fresh cargo-near 0.22 contract, the quickstart's fresh build and
-  optional near-kit transport.
-- Fixtures: their loaders in [tests/common/mod.rs](tests/common/mod.rs) and
-  [tests/fuzz_common/mod.rs](tests/fuzz_common/mod.rs),
-  [tests/mpc_tee.rs](tests/mpc_tee.rs)'s header and
-  [tests/res/intents/README.md](tests/res/intents/README.md).
-
 ## How it works
 
 The private modules' docs cover the block log (`src/chain/log.rs`), the
 one path that writes state (`src/chain/state.rs`) and what persists across
-processes (`src/cache.rs`).
+processes (`src/cache.rs`); mutation testing is in
+[.github/workflows/mutants.yml](.github/workflows/mutants.yml).
 
 ### A block's life
 

@@ -67,30 +67,8 @@ jobs:
       - name: Install Rust (rust-toolchain.toml) with rustfmt
         run: rustup toolchain install "$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)" --profile minimal --component rustfmt
 
-      - run: cargo fmt --check
-
-      - run: rustfmt --check --edition 2024 tests/consumer/*.rs
-
-      # No tracked file, binaries included, may hold a path from the build
-      # machine: a wasm built without --remap-path-prefix keeps the home
-      # directory, or the temporary directory it was built in, in its panic
-      # locations. The pattern matches a home directory under /home or
-      # /Users, the same flattened into a dash-separated directory name, and
-      # an agent's temporary, scratch or project directory. Its literals are
-      # bracketed (`scratchpa[d]`) so that this file doesn't match itself.
-      # To allow a file, add an `allow` line with its path and the reason.
-      - name: No build-machine paths in tracked files
-        run: |
-          allow=$(mktemp)
-          # <path>  # <reason>
-          cat > "$allow" <<'EOF'
-          EOF
-          hits=$(git ls-files -z | xargs -0 grep -l -a -E '/(Users|home)/[^/[:space:]]+/|(^|[^[:alnum:]])-(Users|home)-[^/[:space:]]+|/tmp/claud[e]-[0-9]+/|scratchpa[d]/|\.claud[e]/project[s]/' | grep -v -x -F -f <(sed 's/ *#.*//; /^$/d' "$allow") || true)
-          if [ -n "$hits" ]; then
-            echo "::error::build-machine paths in tracked files:"
-            echo "$hits"
-            exit 1
-          fi
+      # fmt, then no build-machine paths in tracked files (binaries included).
+      - run: scripts/check.sh fmt paths
 
   clippy:
     name: Clippy
@@ -120,23 +98,9 @@ jobs:
       - name: Disk space
         run: df -h / "$HOME"
 
-      - run: cargo clippy --all-targets --all-features -- -D warnings
-
-      # Rustdoc's links, the crate doc's map among them, with and without
-      # SimTransport.
-      - name: Rustdoc
-        env:
-          RUSTDOCFLAGS: -D warnings
-        run: |
-          cargo doc --no-deps
-          cargo doc --no-deps --all-features
-
-      # The `near-kit` feature (SimTransport) stays out of a default build.
-      - name: Default dependencies
-        run: |
-          if cargo tree -e normal --prefix none | grep -E '^(near-kit|near-jsonrpc-primitives) '; then
-            exit 1
-          fi
+      # Clippy, rustdoc with and without SimTransport, and near-kit kept out
+      # of a default build.
+      - run: scripts/check.sh clippy doc deps
 
   test:
     name: Test
@@ -189,28 +153,12 @@ jobs:
         run: cargo test --all-targets --all-features --no-run
 
       # nextest runs every test in a process of its own, all binaries at
-      # once; `cargo test` runs the binaries one after another, so one long
-      # test held up the rest (doctests below: nextest skips them).
+      # once (`cargo test` ran them one after another, so one long test held
+      # up the rest); then the doctests, which nextest skips; then the
+      # runtime boundary without debug assertions; then the consumers (the
+      # quickstart and first harness, the README, near-kit).
       - name: Run tests
-        run: cargo nextest run --all-targets --all-features --profile ci
-
-      # In a debug build nearcore's own assertion on the outcome count stops
-      # a dropped transaction before the simulator's panic can name it.
-      - name: Runtime boundary checks without debug assertions
-        run: >-
-          cargo test --test chain --test clock
-          --config profile.dev.package.near-runtime.debug-assertions=false
-          --config profile.dev.package.near-contract-sim.debug-assertions=false
-
-      # --all-targets skips doctests. Default features, as a consumer builds
-      # the crate, so a doc test that forgets a feature gate fails here; none
-      # needs `near-kit` (only items are gated on it), so `--all-features`
-      # would run the same ones. Add that run if a gated doc test appears.
-      - name: Run doctests
-        run: cargo test --doc
-
-      - name: Consumers (the quickstart and first harness, the README, near-kit)
-        run: tests/consumer/run.sh
+        run: scripts/check.sh test boundary consumer
 
       - name: Disk space after build
         if: always()

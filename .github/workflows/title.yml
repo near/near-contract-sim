@@ -1,0 +1,25 @@
+# The pull request title is the commit squash-merging lands on main, and
+# release-plz writes CHANGELOG.md and the version from it: it must parse,
+# and a change to the public API list must show in it (scripts/check.sh).
+name: Title
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: Pull request title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: scripts/check.sh title "$TITLE" "origin/$BASE"
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.base_ref }}

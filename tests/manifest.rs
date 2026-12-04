@@ -2,7 +2,7 @@
 //! `=`. nearcore's requirements between its own crates are carets, and a
 //! consumer's resolver doesn't read this `Cargo.lock`: an unpinned crate
 //! would move to the next prerelease or patch there, and the runtime would
-//! no longer be the release's.
+//! no longer be the release's. And no item in `src/` is `#[deprecated]`.
 
 use std::collections::BTreeMap;
 
@@ -66,5 +66,29 @@ fn every_nearcore_crate_in_the_tree_is_pinned_to_one_release() {
             nearcore.contains(name),
             "{name} {version} pinned, but not in the tree at {release}"
         );
+    }
+}
+
+/// No compatibility shims before 1.0: an API change replaces the old item
+/// outright, every caller, test and doc with it, and its title takes `!`.
+/// A `#[deprecated]` item is the shim this rules out.
+#[test]
+fn no_item_is_deprecated() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut files = vec![dir];
+    while let Some(path) = files.pop() {
+        if path.is_dir() {
+            files.extend(std::fs::read_dir(&path).unwrap().map(|e| e.unwrap().path()));
+        } else if path.extension().is_some_and(|e| e == "rs") {
+            let text = std::fs::read_to_string(&path).unwrap();
+            let shim = text.lines().position(|l| l.trim_start().starts_with("#[deprecated"));
+            assert!(
+                shim.is_none(),
+                "{}:{}: no compatibility shims before 1.0. Change or remove the API outright, \
+                 update every caller, test and doc, and title the change `type!: …`.",
+                path.display(),
+                shim.unwrap_or(0) + 1,
+            );
+        }
     }
 }
