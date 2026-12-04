@@ -16,6 +16,23 @@ fail() {
   exit 1
 }
 
+# The tools the other checks need, each with how to install it.
+check_setup() {
+  local toolchain missing=()
+  toolchain=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
+  rustup target list --installed --toolchain "$toolchain" 2>/dev/null | grep -qx wasm32-unknown-unknown ||
+    missing+=("Rust $toolchain with wasm32 (the fixtures): rustup toolchain install $toolchain --target wasm32-unknown-unknown")
+  cargo near --version 2>/dev/null | grep -q ' 0\.22\.' ||
+    missing+=("cargo-near 0.22 (fixtures, the consumer check): curl --proto '=https' --tlsv1.2 -LsSf https://github.com/near/cargo-near/releases/download/cargo-near-v0.22.0/cargo-near-installer.sh | sh")
+  command -v python3 >/dev/null ||
+    missing+=("Python 3 (tests/docs.rs lists the public API with it)")
+  command -v clang >/dev/null ||
+    missing+=("clang and libclang (nearcore's RocksDB): apt-get install clang libclang-dev, or xcode-select --install")
+  if [ ${#missing[@]} -gt 0 ]; then fail "missing:" "${missing[@]}"; fi
+  cargo nextest --version >/dev/null 2>&1 ||
+    echo "note: cargo-nextest isn't installed; the test check falls back to cargo test"
+}
+
 check_fmt() {
   cargo fmt --check
   rustfmt --check --edition 2024 tests/consumer/*.rs
@@ -111,7 +128,7 @@ check_title() {
   fi
 }
 
-all=(fmt paths clippy doc deps test boundary consumer)
+all=(setup fmt paths clippy doc deps test boundary consumer)
 if [ $# -eq 0 ]; then
   set -- "${all[@]}"
 fi
