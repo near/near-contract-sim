@@ -40,7 +40,8 @@ async fn near_kit_runs_on_the_sim() {
 
 `SimTransport`'s rustdoc has the rest: when blocks happen, how to branch
 a node, and signing as an account the `Sim` holds no key for. To sign a
-NEP-413 message, see [transactions.md](transactions.md).
+NEP-413 message, hash it with near-kit's `nep413::serialize_message`
+and sign it with `sim.secret_key(id)` (`tests/accounts.rs`).
 
 ## Types and resends
 

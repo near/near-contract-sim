@@ -1,5 +1,5 @@
-//! The everyday quickstart (`skills/near-contract-sim/references/quickstart.md`):
-//! near-sdk's fungible token and a vault that holds it (`tests/contracts/vault`),
+//! Everyday tests, some quoted in migrating.md, of near-sdk's fungible token
+//! and a vault that holds it (`tests/contracts/vault`),
 //! tested as unit tests would test them, with real cross-contract calls.
 //!
 //! Verification boundary: the docs (`tests/docs.rs` finds this file's

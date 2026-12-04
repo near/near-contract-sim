@@ -9,9 +9,9 @@
 //! checked here; the `sh` and `text` blocks aren't (`tests/consumer/run.sh`
 //! runs the README's last `sh` block and reads its layout `text` block).
 //! Links name files.
-//! `tests/consumer/run.sh` runs the quickstart's blocks and the first
-//! harness under the quickstart's own dependencies, and the README's test
-//! in a fresh consumer; other fragments run here. `tests/consumer/*.rs`
+//! `tests/consumer/run.sh` runs the first harness under the README's
+//! dependencies, and the README's test, in fresh consumers; other
+//! fragments run here. `tests/consumer/*.rs`
 //! counts as compiled code, though only `run.sh` compiles it.
 
 mod common;
@@ -125,19 +125,7 @@ fn fences_name_known_languages() {
 
 /// The concept pages: each quotes compiled code, so each says something a
 /// test runs.
-const CONCEPTS: [&str; 11] = [
-    "sim",
-    "migrating",
-    "transactions",
-    "blocks-and-clock",
-    "outcomes-and-effects",
-    "faults",
-    "stubs",
-    "harness",
-    "explore",
-    "quickstart",
-    "mpc",
-];
+const CONCEPTS: [&str; 4] = ["migrating", "harness", "explore", "mpc"];
 
 #[test]
 fn every_concept_page_has_a_compiled_block() {
@@ -164,10 +152,9 @@ fn skill_links_every_reference() {
     }
 }
 
-/// The docs budget: the skill is at most 2,550 lines. What an agent reads
-/// before its first test (SKILL.md and the quickstart) is at most 450
-/// lines, and before its first audit harness (SKILL.md, and audit.md up
-/// to step 3) at most 600.
+/// The docs budget: the skill is at most 2,550 lines, and what an agent
+/// reads before its first audit harness (SKILL.md, and audit.md up to
+/// step 3) at most 600.
 #[test]
 fn the_docs_fit_their_budget() {
     let dir = manifest_dir().join("skills/near-contract-sim");
@@ -177,17 +164,14 @@ fn the_docs_fit_their_budget() {
         count(&dir.join("SKILL.md")) + refs.map(|e| count(&e.unwrap().path())).sum::<usize>();
     assert!(total <= 2_550, "the skill is {total} lines");
     let skill = count(&dir.join("SKILL.md"));
-    let everyday = skill + count(&dir.join("references/quickstart.md"));
-    assert!(everyday <= 450, "{everyday} lines before a first test");
     let audit = std::fs::read_to_string(dir.join("references/audit.md")).unwrap();
     let first_page = audit[..audit.find("## 3. ").expect("step 3")].lines().count();
     assert!(skill + first_page <= 600, "{} lines before a first harness", skill + first_page);
 }
 
-/// One form of the dependency: the quickstart and the README add the same
-/// `[dev-dependencies]`, the crates.io version of a release (every page
-/// names the same one), and no page puts the simulator under
-/// `[dependencies]`. The release is CHANGELOG.md's newest, or the one
+/// One form of the dependency: the README's `[dev-dependencies]` names the
+/// crates.io version of a release, every page names the same one, and no
+/// page puts the simulator under `[dependencies]`. The release is CHANGELOG.md's newest, or the one
 /// before it while a release's own pull request bumps the version.
 #[test]
 fn the_dependency_has_one_form() {
@@ -198,10 +182,10 @@ fn the_dependency_has_one_form() {
         let table = block.split("\n\n").find(|t| t.contains("near-contract-sim = ")).unwrap();
         table.trim_end().to_owned()
     };
-    let quickstart = deps("skills/near-contract-sim/references/quickstart.md");
-    assert!(quickstart.starts_with("[dev-dependencies]\n"), "{quickstart}");
-    let version = quickstart.split("near-contract-sim = \"").nth(1).and_then(|r| r.split_once('"'));
-    let version = version.unwrap_or_else(|| panic!("no version: {quickstart}")).0;
+    let readme = deps("README.md");
+    assert!(readme.starts_with("[dev-dependencies]\n"), "{readme}");
+    let version = readme.split("near-contract-sim = \"").nth(1).and_then(|r| r.split_once('"'));
+    let version = version.unwrap_or_else(|| panic!("no version: {readme}")).0;
     let changelog = std::fs::read_to_string(manifest_dir().join("CHANGELOG.md")).unwrap();
     let releases: Vec<&str> = changelog
         .lines()
@@ -209,7 +193,6 @@ fn the_dependency_has_one_form() {
         .take(2)
         .collect();
     assert!(releases.contains(&version), "{version} is no recent release: {releases:?}");
-    assert_eq!(deps("README.md"), quickstart);
     for (page, text) in pages() {
         for block in blocks(&text, "toml") {
             let mut table = "";
@@ -433,7 +416,7 @@ fn a_storage_value_and_the_balance_above_the_stake() {
     assert!(matches!(failure, Some(Failure::Action(ActionErrorKind::LackBalanceForState { .. }))));
 }
 
-/// A contract without source (sim.md): a `.wat` deployed as it is, raw
+/// A contract without source: a `.wat` deployed as it is, raw
 /// args, and its storage as what the test asserts.
 #[test]
 fn a_contract_without_source() {

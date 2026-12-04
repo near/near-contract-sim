@@ -96,9 +96,8 @@ fn tee_verifier_rejects_outside_validity_window() {
     assert!(msg.to_lowercase().contains("expired"), "{msg}");
 }
 
-/// The `Sim::cached` snapshot directory in each place
-/// skills/near-contract-sim/references/sim.md lists for the cache, once each; the one in use is among
-/// them.
+/// The `Sim::cached` snapshot directory in each place `Sim::cached`'s
+/// rustdoc lists for the cache, once each; the one in use is among them.
 fn snapshot_dirs() -> Vec<PathBuf> {
     let target = std::env::var_os("CARGO_TARGET_DIR").map(PathBuf::from);
     let built = Path::new(env!("CARGO_TARGET_TMPDIR")).parent().map(Path::to_path_buf);

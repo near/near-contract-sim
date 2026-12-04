@@ -63,7 +63,7 @@ fn world() -> Sim {
     vault_world("vault.wasm")
 }
 
-/// A near-sdk `U128` view of one account, as in the quickstart.
+/// A near-sdk `U128` view of one account.
 fn u128_view(sim: &Sim, id: &str, method: &str, account_id: &str) -> u128 {
     sim.view(id, method, json!({ "account_id": account_id })).u128()
 }

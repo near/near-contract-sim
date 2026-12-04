@@ -8,7 +8,7 @@ What a contract observes comes from nearcore's own code at 2.15.0-rc.1
 (protocol 89): `Runtime::apply` validates and converts transactions and
 runs receipts with nearcore's fees, limits and wasm config, and views go
 through nearcore's `TrieViewer`. The simulator decides what goes into
-each block and when blocks happen ([blocks-and-clock.md](blocks-and-clock.md)).
+each block and when blocks happen.
 The same inputs give byte-identical outcomes, receipt ids, gas and state
 root (`tests/prop_invariants.rs`, over random programs).
 
@@ -42,7 +42,7 @@ itself, so receipts run in the order sent unless large ones fill it
 (`tests/order.rs`).
 
 `Fault::Hold` keeps a receipt back, as a full buffer would, in an order
-a node allows; the length is the test's choice ([faults.md](faults.md)).
+a node allows; the length is the test's choice.
 A hold has no cause (the write-up says what would delay it), held
 receipts share one queue where a node keeps one per route, and a hold
 can't reach a transaction's first receipt, gas refunds, a yield's
@@ -76,7 +76,7 @@ callback or the resume that wakes it.
 - **A callback `Tx::promise_results` delivers has no parent.** What it
   sees and its gas match the same callback reached through
   `promise_then` (`tests/callbacks.rs`).
-- **A fault rewrites a receipt between blocks** ([faults.md](faults.md)).
+- **A fault rewrites a receipt between blocks.**
 - **`apply_state_records` leaves `storage_usage` alone**, where
   `Sim::set_state` keeps it right.
 - **External calls see final blocks at once.** A node's repeat window
@@ -94,7 +94,7 @@ callback or the resume that wakes it.
 - **A static gas price**, `config.gas_price`. **No gas reward**: from
   protocol 87 a contract earns nothing from the gas its calls burn, on a
   node too.
-- **Epochs, simplified** ([blocks-and-clock.md](blocks-and-clock.md)).
+- **Epochs, simplified.**
   One validator, `validator.near`; a positive stake under `config.minimum_stake`
   (0 by default) fails; no seat price, kickouts or slashing. Rewards are
   a flat `config.epoch_reward` per staked account per epoch, 0 by default:

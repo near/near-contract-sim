@@ -25,7 +25,7 @@ image hashes.
 Submit the request and settle: the yield stays parked. Race the answer
 and the timeout from clones; the clock moves only when you say, so there
 are no sleeps and no polling. The race is in
-[blocks-and-clock.md](blocks-and-clock.md), "Yields": one yield parked
+`tests/mpc.rs`: one yield parked
 with the callback you expect, the request incomplete while parked, an
 answer winning one block before `expires_at` and the timeout at it. The
 bill, `effects().near_net(USER)` and `gas_paid()`, follows in `tests/mpc.rs`.
@@ -45,7 +45,7 @@ consumed: no attestation grant (`tests/mpc.rs`):
     assert_eq!(grants(&sim, NODE), 1);
 ```
 
-The stub version uses `deploy_stub` and `calls_to` ([stubs.md](stubs.md)).
+The stub version uses `deploy_stub` and `calls_to`.
 On the happy path, `out.assert_headroom("resolve_verification",
 Gas::from_teragas(10))` checks the callback's margin: the real verifier
 burns about 173 Tgas, so a budget near it is worth watching.

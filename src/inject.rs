@@ -1,7 +1,6 @@
 //! Injection: force something on a receipt a transaction spawns
 //! ([`Tx::inject`]: which [`Receipts`], what [`Fault`]), so the branches a
-//! node rarely takes run under test. See the
-//! [guide](https://github.com/near/near-contract-sim/blob/main/skills/near-contract-sim/references/faults.md).
+//! node rarely takes run under test.
 //!
 //! A fault changes what the runtime is given, never what it reports: the
 //! outcome, refunds and promise results are nearcore's own for that receipt.
