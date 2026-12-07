@@ -13,7 +13,7 @@ tokio's `test-util` gives tests a paused clock:
 
 ```toml
 [dev-dependencies]
-near-contract-sim = { version = "0.3.0-rc.1", features = ["near-kit"] }
+near-contract-sim = { version = "0.3.0", features = ["near-kit"] }
 near-kit = "0.18.3"
 tokio = { version = "1", features = ["macros", "rt", "test-util"] }
 ```

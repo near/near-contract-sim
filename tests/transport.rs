@@ -763,7 +763,7 @@ async fn patches_write_at_once() {
 
 /// A world set up on the sim and patched into a sandbox, where the same
 /// near-kit scenario burns the same gas. It needs a fresh sandbox of its own
-/// (`nearprotocol/sandbox:2.15.0-rc.1`) at `NCS_SANDBOX_RPC`, as CI's
+/// (`nearprotocol/sandbox:2.15.0`) at `NCS_SANDBOX_RPC`, as CI's
 /// differential job gives it.
 #[tokio::test]
 #[ignore = "needs a fresh sandbox: set NCS_SANDBOX_RPC"]

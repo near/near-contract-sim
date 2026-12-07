@@ -1,6 +1,6 @@
-//! Gas cross-check against a real `neard` sandbox (2.15.0-rc.1, protocol 89).
+//! Gas cross-check against a real `neard` sandbox (2.15.0, protocol 89).
 //!
-//! `tests/res/sandbox_gas_2.15.0-rc.1.json` was recorded by running the
+//! `tests/res/sandbox_gas_2.15.0.json` was recorded by running the
 //! same scenario (same accounts, wasm, args, prepaid gas, in the same order)
 //! against near-sandbox via RPC and saving `EXPERIMENTAL_tx_status`
 //! (`record_sandbox_gas`).
@@ -30,7 +30,7 @@ use serde_json::Value;
 use std::collections::BTreeSet;
 
 /// Recorded by `record_sandbox_gas`, below.
-const FIXTURE: &str = "sandbox_gas_2.15.0-rc.1.json";
+const FIXTURE: &str = "sandbox_gas_2.15.0.json";
 
 /// (scenario, receipt method, cost) triples that are data-dependent (see module docs).
 const DATA_DEPENDENT: [(&str, &str, &str); 2] = [

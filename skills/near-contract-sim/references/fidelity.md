@@ -4,7 +4,7 @@ Use this page to decide how far a result carries to a real node: what
 matches a node exactly, what differs, and what the simulator doesn't
 model.
 
-What a contract observes comes from nearcore's own code at 2.15.0-rc.1
+What a contract observes comes from nearcore's own code at 2.15.0
 (protocol 89): `Runtime::apply` validates and converts transactions and
 runs receipts with nearcore's fees, limits and wasm config, and views go
 through nearcore's `TrieViewer`. The simulator decides what goes into
@@ -15,8 +15,8 @@ root (`tests/prop_invariants.rs`, over random programs).
 ## How it is checked
 
 Gas, every gas-profile entry and every refund match a recorded `neard`
-2.15.0-rc.1 sandbox run at protocol 89 (`tests/gas_vs_sandbox.rs`);
-random programs match a 2.15.0-rc.1 sandbox receipt by receipt, with a new
+2.15.0 sandbox run at protocol 89 (`tests/gas_vs_sandbox.rs`);
+random programs match a 2.15.0 sandbox receipt by receipt, with a new
 seed in CI (`tests/differential.rs`); near/mpc's TEE verifier matches
 its native build (`tests/mpc_tee.rs`). An older `protocol_version` (85 to 88)
 gets nearcore's config for it, unchecked against a sandbox. A margin here is
@@ -82,7 +82,7 @@ callback or the resume that wakes it.
 - **External calls see final blocks at once.** A node's repeat window
   counts back from its final head, a block or two behind, and a node may
   prune an old inclusion, after which a repeat's `send_tx` times out.
-  Outcomes, gas, balances and errors match a 2.15.0-rc.1 sandbox
+  Outcomes, gas, balances and errors match a 2.15.0 sandbox
   (`tests/external_calls_vs_sandbox.rs`).
 
 ## Limits
