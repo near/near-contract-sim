@@ -1,10 +1,10 @@
 {
   "_protocol": 89,
   "_version": {
-    "build": "2.15.0-rc.1",
-    "commit": "e51199ed00b4a916e02cac7f54d062cffb2a62b7",
+    "build": "2.15.0",
+    "commit": "ea59f603db8e9d5abcca78a1c653bd57d1dc50de",
     "rustc_version": "1.95.0",
-    "version": "2.15.0-rc.1"
+    "version": "2.15.0"
   },
   "accept": {
     "balances": {
