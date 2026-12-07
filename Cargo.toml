@@ -1,6 +1,6 @@
 [package]
 name = "near-contract-sim"
-version = "0.3.0-rc.2"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.95.0"
 license = "MIT OR Apache-2.0"
@@ -32,43 +32,43 @@ include = [
 #
 # All nearcore crates MUST be one release, otherwise types like
 # `near_primitives::receipt::Receipt` get duplicated and nothing type-checks,
-# and the runtime is no longer the release's. nearcore 2.15.0-rc.1 publishes
-# its crates on crates.io as 0.39.0-rc.1, from the tag's commit. Each one is
+# and the runtime is no longer the release's. nearcore 2.15.0 publishes
+# its crates on crates.io as 0.39.0, from the tag's commit. Each one is
 # pinned with `=`: nearcore's own requirements between its crates are carets,
 # which a consumer's resolver (it doesn't read this Cargo.lock) would move to
 # the next prerelease or patch.
 # ---------------------------------------------------------------------------
 [dependencies]
-near-runtime = "=0.39.0-rc.1"
+near-runtime = "=0.39.0"
 # `near_store::test_utils::TestTriesBuilder` is compiled unconditionally in
 # 2.15 (no feature needed). NOTE: near-store pulls rocksdb (C++ build) even
 # though we only ever use the in-memory TestDB.
-near-store = "=0.39.0-rc.1"
-near-primitives = "=0.39.0-rc.1"
-near-parameters = "=0.39.0-rc.1"
-near-crypto = { version = "=0.39.0-rc.1", features = ["rand"] }
-near-vm-runner = "=0.39.0-rc.1"
+near-store = "=0.39.0"
+near-primitives = "=0.39.0"
+near-parameters = "=0.39.0"
+near-crypto = { version = "=0.39.0", features = ["rand"] }
+near-vm-runner = "=0.39.0"
 # SimTransport's requests, views and errors (feature `near-kit`).
-near-jsonrpc-primitives = { version = "=0.39.0-rc.1", optional = true }
+near-jsonrpc-primitives = { version = "=0.39.0", optional = true }
 # SimTransport's clock (feature `near-kit`, which enables its default
 # features); the runtime's crates use it whatever the features.
-near-time = { version = "=0.39.0-rc.1", default-features = false }
+near-time = { version = "=0.39.0", default-features = false }
 # Not used directly: these pin the rest of the release's crates in the
 # dependency tree, the last one with feature `near-kit`.
-near-async = { version = "=0.39.0-rc.1", default-features = false }
-near-async-derive = { version = "=0.39.0-rc.1", default-features = false }
-near-chain-configs = { version = "=0.39.0-rc.1", default-features = false }
-near-chain-primitives = { version = "=0.39.0-rc.1", default-features = false }
-near-config-utils = { version = "=0.39.0-rc.1", default-features = false }
-near-external-storage = { version = "=0.39.0-rc.1", default-features = false }
-near-fmt = { version = "=0.39.0-rc.1", default-features = false }
-near-o11y = { version = "=0.39.0-rc.1", default-features = false }
-near-primitives-core = { version = "=0.39.0-rc.1", default-features = false }
-near-schema-checker-core = { version = "=0.39.0-rc.1", default-features = false }
-near-schema-checker-lib = { version = "=0.39.0-rc.1", default-features = false }
-near-schema-checker-macro = { version = "=0.39.0-rc.1", default-features = false }
-near-stdx = { version = "=0.39.0-rc.1", default-features = false }
-near-indexer-primitives = { version = "=0.39.0-rc.1", default-features = false, optional = true }
+near-async = { version = "=0.39.0", default-features = false }
+near-async-derive = { version = "=0.39.0", default-features = false }
+near-chain-configs = { version = "=0.39.0", default-features = false }
+near-chain-primitives = { version = "=0.39.0", default-features = false }
+near-config-utils = { version = "=0.39.0", default-features = false }
+near-external-storage = { version = "=0.39.0", default-features = false }
+near-fmt = { version = "=0.39.0", default-features = false }
+near-o11y = { version = "=0.39.0", default-features = false }
+near-primitives-core = { version = "=0.39.0", default-features = false }
+near-schema-checker-core = { version = "=0.39.0", default-features = false }
+near-schema-checker-lib = { version = "=0.39.0", default-features = false }
+near-schema-checker-macro = { version = "=0.39.0", default-features = false }
+near-stdx = { version = "=0.39.0", default-features = false }
+near-indexer-primitives = { version = "=0.39.0", default-features = false, optional = true }
 
 # `rc`: snapshots store the outcome history, which is behind `Arc`s.
 borsh = { version = "1", features = ["derive", "rc"] }

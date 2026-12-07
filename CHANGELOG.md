@@ -13,6 +13,11 @@ since the last tag: **Breaking** for a `!` title, **Added** for `feat`,
 title. `explore` is experimental and changes more often than the rest;
 its changes follow the same rules.
 
+## 0.3.0 (2026-12-07)
+
+Runs nearcore 2.15.0, whose crates it pins at `=0.39.0`. Its runtime is
+2.15.0-rc.1's, so nothing a contract observes changes from 0.3.0-rc.2.
+
 ## 0.3.0-rc.2 (2026-12-04)
 
 ### Breaking

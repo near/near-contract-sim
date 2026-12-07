@@ -10,7 +10,7 @@
 //! and the heights a call sees. `forced()` runs the same calls through
 //! apply alone, so each honest verdict is checked against apply's.
 //! `tests/external_calls_vs_sandbox.rs` compares both with a real
-//! 2.15.0-rc.1 sandbox.
+//! 2.15.0 sandbox.
 
 mod common;
 use common::*;

@@ -304,7 +304,7 @@ total 2.21 Tgas (2214699529258 gas)
 
 /// A result can be as long as a receipt can return, 4 MiB; a byte more
 /// panics at submit, since no receipt returns it. Results longer together
-/// than nearcore#16561's input limit, 4,194,944 bytes, run: nearcore 2.15.0-rc.1
+/// than nearcore#16561's input limit, 4,194,944 bytes, run: nearcore 2.15.0
 /// enforces that limit from nightly protocol 157 only (nearcore#16575), and
 /// the simulator runs 85 to 89. There the limit is `u32::MAX`, past what 128
 /// inputs of 4 MiB can reach.

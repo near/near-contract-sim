@@ -1,10 +1,10 @@
 //! External calls cross-checked against a real `neard` sandbox
-//! (2.15.0-rc.1, protocol 89), through JSON-RPC on both sides.
+//! (2.15.0, protocol 89), through JSON-RPC on both sides.
 //!
 //! `record_sandbox_external_calls` sends the cases below, in order, to a
 //! fresh sandbox holding the simulator's accounts (patched in), and saves
 //! what its RPC answered, normalized, in
-//! `tests/res/sandbox_ecc_2.15.0-rc.1.json`. `external_calls_match_the_sandbox`
+//! `tests/res/sandbox_ecc_2.15.0.json`. `external_calls_match_the_sandbox`
 //! sends the same cases to `SimTransport` and compares, on every run:
 //!
 //! - the `call_function` view of `__external_call` before each send: the
@@ -48,7 +48,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::{Read, Write};
 use std::sync::Arc;
 
-const FIXTURE: &str = "sandbox_ecc_2.15.0-rc.1.json";
+const FIXTURE: &str = "sandbox_ecc_2.15.0.json";
 const ACCOUNTS: [&str; 3] = ["alice.test.near", "probe.test.near", "bob.test.near"];
 const PROBE: &str = "probe.test.near";
 const START_HEIGHT: u64 = 1_000;
@@ -415,7 +415,7 @@ async fn external_calls_match_the_sandbox() {
 /// recorder, like `gas_vs_sandbox`'s: run it by hand to refresh the file.
 ///
 /// ```sh
-/// docker run -d --rm -p 127.0.0.1:3030:3030 nearprotocol/sandbox:2.15.0-rc.1
+/// docker run -d --rm -p 127.0.0.1:3030:3030 nearprotocol/sandbox:2.15.0
 /// NCS_SANDBOX_RPC=http://127.0.0.1:3030 cargo test --test external_calls_vs_sandbox -- --ignored
 /// ```
 #[tokio::test]

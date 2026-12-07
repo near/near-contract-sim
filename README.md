@@ -120,10 +120,8 @@ out.assert_headroom("factorial_mult", Gas::from_teragas(1));
 
 ## 🚀 Install and a first test
 
-Install it from crates.io. This release is a release candidate, as the
-nearcore it runs is, and Cargo takes one only when it is named: keep the
-version below as it is.
-It pins nearcore 2.15.0-rc.1 (protocol 89) and re-exports nearcore's types,
+Install it from crates.io.
+It pins nearcore 2.15.0 (protocol 89) and re-exports nearcore's types,
 in `near_contract_sim::nearcore`: a nearcore dependency of your own
 would be a second copy of every type. A test crate that also depends on
 near-sdk needs near-sdk's `non-contract-usage` feature.
@@ -165,7 +163,7 @@ edition = "2024"
 publish = false
 
 [dev-dependencies]
-near-contract-sim = "0.3.0-rc.1"
+near-contract-sim = "0.3.0"
 cargo-near-build = "0.11"
 serde_json = "1"
 serde = { version = "1", features = ["derive"] }
